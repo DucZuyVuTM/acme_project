@@ -2,18 +2,24 @@
 {% load django_bootstrap5 %}
 
 {% block content %}
-  <div class="card col-4">
-    <div class="card-header">
-      Калькулятор ожидания дня рождения
-    </div>
-    <div class="card-body">
-      <form class="mb-3" method="post">
-        {% csrf_token %}
-        {% bootstrap_form form %}
-        {% bootstrap_button button_type="submit" content="Отправить" %}
-      </form>    
-  
-      {% with data=form.instance %}
+  {% with data=form.instance %}
+    {% if '/edit/' in request.path %}
+      <h1>Редактировать запись {{ data.pk }}</h1>
+    {% else %}
+      <h1>Создать запись</h1>
+    {% endif %}
+
+    <div class="card col-4 mt-3">
+      <div class="card-header">
+        Калькулятор ожидания дня рождения
+      </div>
+      <div class="card-body">
+        <form class="mb-3" method="post">
+          {% csrf_token %}
+          {% bootstrap_form form %}
+          {% bootstrap_button button_type="submit" content="Отправить" %}
+        </form>    
+
         {% if form.is_valid %}
           ID новой записи в БД: {{ data.id }}
           <hr>
@@ -24,7 +30,7 @@
             <p>Осталось дней до дня рождения: {{ birthday_countdown }}!</p>
           {% endif %}
         {% endif %}
-      {% endwith %}
+      </div>
     </div>
-  </div>
+  {% endwith %}
 {% endblock %}
