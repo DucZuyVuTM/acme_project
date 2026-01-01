@@ -16,6 +16,12 @@ class BirthdayCreateView(CreateView):
     # Указываем имя формы:
     form_class = BirthdayForm
 
+    # Обрабатываем данные до сохранения в базу данных
+    def form_valid(self, form):
+        # Добавить текущий пользователь в поле author
+        form.instance.author = self.request.user
+        return super().form_valid(form)
+
 class BirthdayUpdateView(UpdateView):
     model = Birthday
     form_class = BirthdayForm
