@@ -34,6 +34,14 @@ class BirthdayDeleteView(DeleteView):
 
 class BirthdayListView(ListView):
     model = Birthday
+    # По умолчанию этот класс 
+    # выполняет запрос queryset = Birthday.objects.all(),
+    # но мы его переопределим:
+    queryset = Birthday.objects.prefetch_related(  # Для отношения N:N
+        'tags'
+    ).select_related(  # Для отношения 1:N
+        'author'
+    )
     # Указываем сортировку, которая будет применена при выводе списка объектов:
     ordering = 'id'
     # ...и даже настройки пагинации:
